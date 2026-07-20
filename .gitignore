@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+*credentials*.json
+*service-account*.json
+gcp-key.json
+secrets/
+
+# Downloaded/temporary search artifacts (never persisted intentionally, but just in case)
+tmp/
+*.tmp
+
+# Face embedding/model caches (deepface downloads models to the user's home dir by default,
+# but guard against any local cache folder appearing in-repo)
+.deepface/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

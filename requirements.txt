@@ -1,0 +1,23 @@
+# Core web framework
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+
+# Face detection + embedding (deepface pulls in tensorflow + opencv;
+# no C++ build toolchain required on Windows)
+deepface>=0.0.93
+opencv-python>=4.10
+tf-keras>=2.16  # required by deepface's RetinaFace backend under TF>=2.16's Keras 3
+
+# Reverse image search (Google Cloud Vision Web Detection)
+google-cloud-vision>=3.7
+
+# HTTP client for downloading candidate images (async, bounded concurrency)
+httpx>=0.27
+
+# Config loading
+python-dotenv>=1.0
+
+# Testing
+pytest>=8.0
+pytest-asyncio>=0.24

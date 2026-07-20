@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Self Face Search</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1>Self Face Search</h1>
+  <p>Capture a photo with your webcam, or upload one, to check that a face is detected.</p>
+
+  <video id="video" autoplay playsinline width="320" height="240"></video>
+  <canvas id="canvas" width="320" height="240" hidden></canvas>
+  <div class="controls">
+    <button id="captureBtn" type="button">Capture from webcam</button>
+    <label>
+      or upload a photo:
+      <input id="uploadInput" type="file" accept="image/*" />
+    </label>
+  </div>
+
+  <h2>Result</h2>
+  <pre id="result">No image submitted yet.</pre>
+
+  <script src="/app.js"></script>
+</body>
+</html>
