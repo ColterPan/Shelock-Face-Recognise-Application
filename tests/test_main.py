@@ -8,6 +8,7 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 from fastapi.testclient import TestClient
+from google.auth.exceptions import DefaultCredentialsError
 
 from app.face_engine import FaceResult, MultipleFacesDetectedError, NoFaceDetectedError
 from app.main import app
@@ -109,3 +110,49 @@ def test_search_returns_422_on_no_face_without_calling_search_client(mock_detect
         files={"image": ("face.jpg", _fake_jpeg_bytes(), "image/jpeg")},
     )
     assert response.status_code == 422
+
+
+@patch("app.main._get_search_client")
+@patch("app.main.detect_and_embed")
+def test_search_returns_500_with_helpful_message_when_credentials_missing(mock_detect, mock_get_client):
+    mock_detect.return_value = FaceResult(embedding=[0.1], facial_area={}, confidence=0.9)
+    mock_get_client.return_value.search.side_effect = DefaultCredentialsError("no ADC found")
+
+    response = client.post(
+        "/api/search",
+        files={"image": ("face.jpg", _fake_jpeg_bytes(), "image/jpeg")},
+    )
+
+    assert response.status_code == 500
+    assert "credentials" in response.json()["detail"].lower()
+
+
+@patch("app.main._get_search_client")
+@patch("app.main.detect_and_embed")
+def test_search_returns_502_on_vision_api_error(mock_detect, mock_get_client):
+    mock_detect.return_value = FaceResult(embedding=[0.1], facial_area={}, confidence=0.9)
+    mock_get_client.return_value.search.side_effect = RuntimeError("Vision API error: quota exceeded")
+
+    response = client.post(
+        "/api/search",
+        files={"image": ("face.jpg", _fake_jpeg_bytes(), "image/jpeg")},
+    )
+
+    assert response.status_code == 502
+
+
+@patch("app.main.detect_and_embed")
+def test_capture_returns_generic_500_on_unexpected_error_without_leaking_details(mock_detect):
+    mock_detect.side_effect = ValueError("some internal detail that should not reach the client")
+
+    # TestClient re-raises server exceptions by default (even when a handler
+    # catches them) so bugs surface loudly in tests; disable that here since
+    # we're specifically testing the handler's client-facing behavior.
+    non_raising_client = TestClient(app, raise_server_exceptions=False)
+    response = non_raising_client.post(
+        "/api/capture",
+        files={"image": ("face.jpg", _fake_jpeg_bytes(), "image/jpeg")},
+    )
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Internal server error."}
