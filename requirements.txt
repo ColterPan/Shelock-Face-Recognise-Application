@@ -6,7 +6,9 @@ python-multipart>=0.0.9
 # Face detection + embedding (deepface pulls in tensorflow + opencv;
 # no C++ build toolchain required on Windows)
 deepface>=0.0.93
-opencv-python>=4.10
+# opencv-python 5.0 dropped the bundled haarcascade_*.xml data files that
+# deepface's default "opencv" detector backend needs, so we pin below 5.
+opencv-python>=4.10,<5
 tf-keras>=2.16  # required by deepface's RetinaFace backend under TF>=2.16's Keras 3
 
 # Reverse image search (Google Cloud Vision Web Detection)

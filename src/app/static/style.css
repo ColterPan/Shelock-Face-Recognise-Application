@@ -1,6 +1,6 @@
 body {
   font-family: system-ui, sans-serif;
-  max-width: 640px;
+  max-width: 960px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
@@ -17,9 +17,56 @@ video {
   gap: 1rem;
 }
 
-pre {
-  background: #f4f4f4;
-  padding: 1rem;
+.status {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
   border-radius: 4px;
-  overflow-x: auto;
+  background: #eef2f7;
+}
+
+.status.loading {
+  background: #eef2f7;
+}
+
+.status.error {
+  background: #fbe9e7;
+  color: #b3261e;
+}
+
+#queryPreview {
+  max-width: 240px;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.match-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.match-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #f4f4f4;
+}
+
+.match-card .confidence {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
 }

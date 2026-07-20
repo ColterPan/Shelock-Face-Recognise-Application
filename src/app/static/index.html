@@ -7,7 +7,12 @@
 </head>
 <body>
   <h1>Self Face Search</h1>
-  <p>Capture a photo with your webcam, or upload one, to check that a face is detected.</p>
+  <p>
+    Capture a photo with your webcam, or upload one, to search for where your
+    own face already appears online. Each result below is a page Google's
+    reverse-image search found, re-checked locally against your face for a
+    confidence percentage — nothing is stored once this search finishes.
+  </p>
 
   <video id="video" autoplay playsinline width="320" height="240"></video>
   <canvas id="canvas" width="320" height="240" hidden></canvas>
@@ -19,8 +24,16 @@
     </label>
   </div>
 
-  <h2>Result</h2>
-  <pre id="result">No image submitted yet.</pre>
+  <div id="status" class="status" hidden></div>
+
+  <section id="resultsSection" hidden>
+    <h2>Your photo</h2>
+    <img id="queryPreview" alt="Your submitted photo" />
+
+    <h2>Matches</h2>
+    <p id="matchSummary"></p>
+    <div id="matchGrid" class="match-grid"></div>
+  </section>
 
   <script src="/app.js"></script>
 </body>
